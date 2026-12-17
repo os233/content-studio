@@ -1,0 +1,36 @@
+{
+  "name": "content-studio",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Content Studio — 面向自媒体与内容运营的选题、排期与流量复盘工作台",
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "typecheck": "tsc --noEmit",
+    "db:smoke": "tsx scripts/db-smoke.ts",
+    "api:smoke": "node scripts/api-smoke.mjs",
+    "ui:smoke": "node scripts/ui-smoke.mjs"
+  },
+  "dependencies": {
+    "@hello-pangea/dnd": "18.0.1",
+    "better-sqlite3": "13.2.0",
+    "lucide-react": "1.94.0",
+    "next": "15.5.31",
+    "react": "19.1.0",
+    "react-dom": "19.1.0",
+    "recharts": "3.11.3"
+  },
+  "devDependencies": {
+    "@types/better-sqlite3": "7.6.13",
+    "@types/node": "22.15.3",
+    "@types/react": "19.1.2",
+    "@types/react-dom": "19.1.2",
+    "autoprefixer": "10.4.21",
+    "playwright-core": "^1.66.0",
+    "postcss": "8.5.3",
+    "tailwindcss": "3.4.19",
+    "tsx": "4.20.3",
+    "typescript": "5.9.2"
+  }
+}

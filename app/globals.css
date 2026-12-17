@@ -1,0 +1,305 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    @apply bg-canvas text-ink antialiased;
+    font-family:
+      "Avenir Next", "Segoe UI", "PingFang SC", "Hiragino Sans GB",
+      "Microsoft YaHei", sans-serif;
+    text-rendering: optimizeLegibility;
+  }
+
+  button,
+  input,
+  select,
+  textarea {
+    font: inherit;
+  }
+
+  ::selection {
+    background: #dce8e2;
+    color: #1d2b25;
+  }
+
+  input[type="number"]::-webkit-outer-spin-button,
+  input[type="number"]::-webkit-inner-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+  }
+
+  input[type="number"] {
+    -moz-appearance: textfield;
+    appearance: textfield;
+  }
+}
+
+@layer components {
+  .page-eyebrow {
+    @apply text-[11px] font-semibold uppercase tracking-[0.2em] text-[#9A7742];
+  }
+
+  .page-title {
+    @apply mt-2 text-[30px] font-semibold leading-[1.2] tracking-[-0.035em] text-ink sm:text-[34px];
+  }
+
+  .page-subtitle {
+    @apply mt-2 max-w-2xl text-[13.5px] leading-relaxed text-muted;
+  }
+
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-1.5 rounded-xl bg-accent px-4 text-[13px] font-medium text-[#F9F7F1] shadow-[0_1px_2px_rgba(35,34,30,0.12)] transition-all duration-150 hover:bg-accent-dark active:scale-[0.985] disabled:cursor-not-allowed disabled:opacity-45 disabled:active:scale-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/35 focus-visible:ring-offset-2 focus-visible:ring-offset-canvas;
+  }
+
+  .btn-secondary {
+    @apply inline-flex items-center justify-center gap-1.5 rounded-xl border border-line bg-white px-3.5 text-[13px] font-medium text-ink shadow-[0_1px_2px_rgba(35,34,30,0.03)] transition-all duration-150 hover:border-[#D6CFC2] hover:bg-[#FBFAF7] active:scale-[0.985] disabled:cursor-not-allowed disabled:opacity-45 disabled:active:scale-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/25;
+  }
+
+  .field-label {
+    @apply mb-2 block text-[12px] font-medium tracking-[0.01em] text-[#6E695F];
+  }
+
+  .field-input {
+    @apply h-10 w-full rounded-xl border border-line bg-white px-3 text-[13.5px] text-ink outline-none transition placeholder:text-[#ABA59A] hover:border-[#D8D2C6] focus:border-accent focus:ring-2 focus:ring-accent/10;
+  }
+
+  .skeleton {
+    @apply animate-pulse rounded-lg bg-[#E9E5DC];
+  }
+}
+
+/* ---------- 滚动条 ---------- */
+.nice-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: #d8d1c4 transparent;
+}
+
+.nice-scroll::-webkit-scrollbar,
+.calendar-cell-items::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+.nice-scroll::-webkit-scrollbar-track,
+.calendar-cell-items::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.nice-scroll::-webkit-scrollbar-thumb,
+.calendar-cell-items::-webkit-scrollbar-thumb {
+  border-radius: 999px;
+  background: #d8d1c4;
+}
+
+.calendar-cell-items {
+  scrollbar-width: thin;
+  scrollbar-color: #ddd6ca transparent;
+}
+
+/* ---------- 动画 ---------- */
+@keyframes drawer-in {
+  from {
+    opacity: 0.5;
+    transform: translateX(28px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes backdrop-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes toast-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-drawer-in {
+  animation: drawer-in 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.animate-backdrop-in {
+  animation: backdrop-in 0.2s ease-out;
+}
+
+.animate-toast-in {
+  animation: toast-in 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.animate-fade-up {
+  animation: fade-up 0.35s ease-out both;
+}
+
+/* ---------- Markdown 预览排版 ---------- */
+.md-preview {
+  color: #38352f;
+  font-size: 13.5px;
+  line-height: 1.85;
+  word-break: break-word;
+}
+
+.md-preview > :first-child {
+  margin-top: 0;
+}
+
+.md-preview > :last-child {
+  margin-bottom: 0;
+}
+
+.md-preview h1 {
+  margin: 1.1em 0 0.55em;
+  color: #22211d;
+  font-size: 22px;
+  font-weight: 650;
+  line-height: 1.35;
+  letter-spacing: -0.02em;
+}
+
+.md-preview h2 {
+  margin: 1.45em 0 0.55em;
+  padding-bottom: 7px;
+  border-bottom: 1px solid #ede8df;
+  color: #22211d;
+  font-size: 16.5px;
+  font-weight: 650;
+  line-height: 1.45;
+}
+
+.md-preview h3 {
+  margin: 1.2em 0 0.4em;
+  color: #22211d;
+  font-size: 14.5px;
+  font-weight: 650;
+}
+
+.md-preview p {
+  margin: 0.62em 0;
+}
+
+.md-preview ul,
+.md-preview ol {
+  margin: 0.55em 0;
+  padding-left: 1.45em;
+}
+
+.md-preview ul {
+  list-style: disc;
+}
+
+.md-preview ol {
+  list-style: decimal;
+}
+
+.md-preview li {
+  margin: 0.3em 0;
+  padding-left: 0.12em;
+}
+
+.md-preview li::marker {
+  color: #a39c8f;
+  font-size: 0.92em;
+}
+
+.md-preview blockquote {
+  margin: 0.95em 0;
+  padding: 0.7em 0.95em;
+  border-left: 3px solid #c8bda9;
+  border-radius: 0 9px 9px 0;
+  background: #f9f6ef;
+  color: #5d574c;
+}
+
+.md-preview blockquote p {
+  margin: 0.2em 0;
+}
+
+.md-preview code {
+  padding: 0.1em 0.36em;
+  border: 1px solid #e8e2d7;
+  border-radius: 5px;
+  background: #f2efe8;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.89em;
+  color: #3e3a33;
+}
+
+.md-preview pre {
+  margin: 0.95em 0;
+  padding: 14px 16px;
+  overflow-x: auto;
+  border-radius: 12px;
+  background: #26241f;
+  color: #f4f0e7;
+  font-size: 12.5px;
+  line-height: 1.65;
+}
+
+.md-preview pre code {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font-size: inherit;
+}
+
+.md-preview hr {
+  margin: 1.4em 0;
+  border: 0;
+  border-top: 1px solid #eae5db;
+}
+
+.md-preview strong {
+  color: #22211d;
+  font-weight: 650;
+}
+
+.md-preview a {
+  color: #2f5b4f;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+  }
+
+  .animate-drawer-in,
+  .animate-backdrop-in,
+  .animate-toast-in,
+  .animate-fade-up {
+    animation: none !important;
+  }
+}

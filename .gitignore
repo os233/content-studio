@@ -1,0 +1,31 @@
+# 依赖与构建产物
+node_modules/
+.next/
+out/
+next-env.d.ts
+*.tsbuildinfo
+
+# 环境变量（所有 .env / .env.* 均不提交）
+.env*
+
+# 本地 SQLite 数据库（可能存放 API Key 等敏感数据，绝不提交）
+*.db
+*.db-journal
+*.db-shm
+*.db-wal
+*.sqlite
+*.sqlite3
+*.sqlite-*
+data/*.db
+data/*.db-shm
+data/*.db-wal
+
+# WorkBuddy 本地项目记忆
+.workbuddy/
+
+# 预览、系统文件与日志
+.preview/
+.DS_Store
+Thumbs.db
+npm-debug.log*
+*.log
