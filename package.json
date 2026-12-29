@@ -4,9 +4,9 @@
   "private": true,
   "description": "Content Studio — 面向自媒体与内容运营的选题、排期与流量复盘工作台",
   "scripts": {
-    "dev": "next dev",
+    "dev": "next dev --hostname 127.0.0.1",
     "build": "next build",
-    "start": "next start",
+    "start": "next start --hostname 127.0.0.1",
     "typecheck": "tsc --noEmit",
     "db:smoke": "tsx scripts/db-smoke.ts",
     "api:smoke": "node scripts/api-smoke.mjs",

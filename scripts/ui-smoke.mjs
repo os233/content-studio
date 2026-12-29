@@ -4,13 +4,13 @@
  * 拖拽流转、日历新建排期、流量行内保存与图表刷新，并在 finally 中清理所有测试数据。
  *
  * 用法：npm run ui:smoke
- * 可选环境变量：BASE_URL（默认 http://localhost:3000）、CHROME_PATH
+ * 可选环境变量：BASE_URL（默认 http://127.0.0.1:3000）、CHROME_PATH
  */
 import fs from "node:fs";
 import path from "node:path";
 import { chromium } from "playwright-core";
 
-const BASE_URL = (process.env.BASE_URL || "http://localhost:3000").replace(/\/$/, "");
+const BASE_URL = (process.env.BASE_URL || "http://127.0.0.1:3000").replace(/\/$/, "");
 const PREVIEW_DIR = path.resolve(".preview");
 
 const CHROME_CANDIDATES = [

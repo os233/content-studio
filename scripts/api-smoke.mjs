@@ -1,10 +1,10 @@
 #!/usr/bin/env node
 /**
  * HTTP 接口冒烟脚本：对运行中的服务做真实写入验证，并在结束时清理测试数据。
- * 用法：npm run api:smoke            （默认 http://localhost:3000）
- *       BASE_URL=http://localhost:3001 npm run api:smoke
+ * 用法：npm run api:smoke            （默认 http://127.0.0.1:3000）
+ *       BASE_URL=http://127.0.0.1:3001 npm run api:smoke
  */
-const BASE_URL = (process.env.BASE_URL || "http://localhost:3000").replace(/\/$/, "");
+const BASE_URL = (process.env.BASE_URL || "http://127.0.0.1:3000").replace(/\/$/, "");
 
 let passed = 0;
 let createdId = null;
